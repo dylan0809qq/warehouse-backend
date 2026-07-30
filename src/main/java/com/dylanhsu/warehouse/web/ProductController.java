@@ -7,11 +7,13 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.dylanhsu.warehouse.service.DashboardService;
 import com.dylanhsu.warehouse.service.ProductService;
 import com.dylanhsu.warehouse.web.dto.ProductDtos.ProductRequest;
 import com.dylanhsu.warehouse.web.dto.ProductDtos.ProductResponse;
@@ -24,9 +26,11 @@ import jakarta.validation.Valid;
 public class ProductController {
 
     private final ProductService productService;
+    private final DashboardService dashboardService;
 
-    public ProductController(ProductService productService) {
+    public ProductController(ProductService productService, DashboardService dashboardService) {
         this.productService = productService;
+        this.dashboardService = dashboardService;
     }
 
     @GetMapping
@@ -38,6 +42,14 @@ public class ProductController {
     @ResponseStatus(HttpStatus.CREATED)
     public ProductResponse create(@Valid @RequestBody ProductRequest request) {
         return productService.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public ProductResponse update(@PathVariable Long id, @Valid @RequestBody ProductRequest request) {
+        ProductResponse response = productService.update(id, request);
+        // 滿載量改了會影響大屏上的裝載率，重組快照推給所有大屏
+        dashboardService.rebuildAndBroadcast();
+        return response;
     }
 
     @DeleteMapping("/{id}")

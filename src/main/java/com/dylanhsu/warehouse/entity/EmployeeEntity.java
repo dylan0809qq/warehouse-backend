@@ -7,6 +7,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 /**
@@ -37,6 +38,11 @@ public class EmployeeEntity {
     /** 是否在職（false = 停用，不再指派工作） */
     @Column(nullable = false)
     private boolean active = true;
+
+    /** 大頭照（Data URL，前端縮圖後直接存 DB） */
+    @Lob
+    @Column(name = "photo")
+    private String photo;
 
     protected EmployeeEntity() {
     }
@@ -82,5 +88,13 @@ public class EmployeeEntity {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    public String getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
     }
 }

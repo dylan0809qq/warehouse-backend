@@ -9,6 +9,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 /**
@@ -57,6 +58,11 @@ public class ZoneEntity {
 
     @Column(name = "origin_z", nullable = false)
     private double originZ;
+
+    /** 現場照片（Data URL，前端縮圖後直接存 DB） */
+    @Lob
+    @Column(name = "photo")
+    private String photo;
 
     protected ZoneEntity() {
         // JPA 需要無參數建構子
@@ -140,5 +146,13 @@ public class ZoneEntity {
 
     public void setOriginZ(double originZ) {
         this.originZ = originZ;
+    }
+
+    public String getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
     }
 }

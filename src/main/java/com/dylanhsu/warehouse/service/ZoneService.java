@@ -41,10 +41,12 @@ public class ZoneService {
         if (zoneRepository.existsByCode(request.code())) {
             throw new IllegalArgumentException("庫區代碼已存在：" + request.code());
         }
-        ZoneEntity zone = zoneRepository.save(new ZoneEntity(
+        ZoneEntity zone = new ZoneEntity(
                 request.code(), request.name(), request.temperature(),
                 request.rows(), request.cols(), request.levels(),
-                request.originX(), request.originZ()));
+                request.originX(), request.originZ());
+        zone.setPhoto(request.photo());
+        zone = zoneRepository.save(zone);
         locationRepository.saveAll(expandLocations(zone));
         return ZoneResponse.from(zone);
     }
@@ -72,6 +74,7 @@ public class ZoneService {
         zone.setLevels(request.levels());
         zone.setOriginX(request.originX());
         zone.setOriginZ(request.originZ());
+        zone.setPhoto(request.photo());
 
         if (rebuildLocations) {
             locationRepository.deleteByZoneId(zone.getId());

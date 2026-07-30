@@ -9,6 +9,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 /**
@@ -39,6 +40,15 @@ public class ProductEntity {
     /** 一個庫位最多放幾件（滿載量），裝載率 = 數量 / 滿載量 */
     @Column(name = "capacity_per_location", nullable = false)
     private int capacityPerLocation;
+
+    /**
+     * 貨品照片（Data URL）。
+     * 前端先縮圖再上傳、直接存 DB —— 作品專案的簡化做法；
+     * 正式系統應存物件儲存（S3/MinIO），DB 只留 URL。
+     */
+    @Lob
+    @Column(name = "photo")
+    private String photo;
 
     protected ProductEntity() {
     }
@@ -84,5 +94,13 @@ public class ProductEntity {
 
     public void setCapacityPerLocation(int capacityPerLocation) {
         this.capacityPerLocation = capacityPerLocation;
+    }
+
+    public String getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
     }
 }

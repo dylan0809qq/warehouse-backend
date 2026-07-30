@@ -24,7 +24,10 @@ public final class ProductDtos {
             @NotNull
             TemperatureZone temperature,
             @Min(1) @Max(999)
-            int capacityPerLocation) {
+            int capacityPerLocation,
+            /** 貨品照片（Data URL），可為 null */
+            @Size(max = 500_000, message = "照片過大，請重新選擇")
+            String photo) {
     }
 
     /** 回應多帶即時庫存統計（總件數、佔用庫位數） */
@@ -35,13 +38,14 @@ public final class ProductDtos {
             TemperatureZone temperature,
             int capacityPerLocation,
             int totalQuantity,
-            int locationCount) {
+            int locationCount,
+            String photo) {
 
         public static ProductResponse from(ProductEntity product, int totalQuantity, int locationCount) {
             return new ProductResponse(
                     product.getId(), product.getSku(), product.getName(),
                     product.getTemperature(), product.getCapacityPerLocation(),
-                    totalQuantity, locationCount);
+                    totalQuantity, locationCount, product.getPhoto());
         }
     }
 }

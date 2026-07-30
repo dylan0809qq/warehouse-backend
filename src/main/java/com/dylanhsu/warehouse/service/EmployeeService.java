@@ -32,9 +32,10 @@ public class EmployeeService {
         if (employeeRepository.existsByEmployeeNo(request.employeeNo())) {
             throw new IllegalArgumentException("工號已存在：" + request.employeeNo());
         }
-        EmployeeEntity employee = employeeRepository.save(new EmployeeEntity(
-                request.employeeNo(), request.name(), request.role(), request.active()));
-        return EmployeeResponse.from(employee);
+        EmployeeEntity employee = new EmployeeEntity(
+                request.employeeNo(), request.name(), request.role(), request.active());
+        employee.setPhoto(request.photo());
+        return EmployeeResponse.from(employeeRepository.save(employee));
     }
 
     @Transactional
@@ -49,6 +50,7 @@ public class EmployeeService {
         employee.setName(request.name());
         employee.setRole(request.role());
         employee.setActive(request.active());
+        employee.setPhoto(request.photo());
         return EmployeeResponse.from(employee);
     }
 

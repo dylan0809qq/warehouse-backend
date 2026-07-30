@@ -39,7 +39,10 @@ public final class ZoneDtos {
             @Min(-60) @Max(60)
             double originX,
             @Min(-60) @Max(60)
-            double originZ) {
+            double originZ,
+            /** 現場照片（Data URL），可為 null；前端已縮圖，這裡再設長度上限保險 */
+            @Size(max = 500_000, message = "照片過大，請重新選擇")
+            String photo) {
     }
 
     /** 回應用，多帶庫位統計 */
@@ -53,14 +56,16 @@ public final class ZoneDtos {
             int levels,
             double originX,
             double originZ,
-            int totalLocations) {
+            int totalLocations,
+            String photo) {
 
         public static ZoneResponse from(ZoneEntity zone) {
             return new ZoneResponse(
                     zone.getId(), zone.getCode(), zone.getName(), zone.getTemperature(),
                     zone.getRows(), zone.getCols(), zone.getLevels(),
                     zone.getOriginX(), zone.getOriginZ(),
-                    zone.getRows() * zone.getCols() * zone.getLevels());
+                    zone.getRows() * zone.getCols() * zone.getLevels(),
+                    zone.getPhoto());
         }
     }
 }

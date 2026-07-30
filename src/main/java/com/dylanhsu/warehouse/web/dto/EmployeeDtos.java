@@ -20,7 +20,10 @@ public final class EmployeeDtos {
             String name,
             @NotNull
             EmployeeRole role,
-            boolean active) {
+            boolean active,
+            /** 大頭照（Data URL），可為 null */
+            @Size(max = 500_000, message = "照片過大，請重新選擇")
+            String photo) {
     }
 
     public record EmployeeResponse(
@@ -28,12 +31,13 @@ public final class EmployeeDtos {
             String employeeNo,
             String name,
             EmployeeRole role,
-            boolean active) {
+            boolean active,
+            String photo) {
 
         public static EmployeeResponse from(EmployeeEntity employee) {
             return new EmployeeResponse(
                     employee.getId(), employee.getEmployeeNo(), employee.getName(),
-                    employee.getRole(), employee.isActive());
+                    employee.getRole(), employee.isActive(), employee.getPhoto());
         }
     }
 }

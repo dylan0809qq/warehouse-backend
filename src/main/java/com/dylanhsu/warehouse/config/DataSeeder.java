@@ -75,12 +75,12 @@ public class DataSeeder implements CommandLineRunner {
 
     private void seedZones() {
         List<ZoneRequest> zones = List.of(
-                new ZoneRequest("A", "A 區・常溫儲區", TemperatureZone.AMBIENT, 3, 10, 4, -19, -12),
-                new ZoneRequest("B", "B 區・常溫儲區", TemperatureZone.AMBIENT, 3, 10, 4, -19, 2),
-                new ZoneRequest("C", "C 區・冷藏儲區", TemperatureZone.CHILLED, 2, 8, 3, -2, -12),
-                new ZoneRequest("D", "D 區・冷凍儲區", TemperatureZone.FROZEN, 2, 8, 3, -2, -3),
+                new ZoneRequest("A", "A 區・常溫儲區", TemperatureZone.AMBIENT, 3, 10, 4, -19, -12, null),
+                new ZoneRequest("B", "B 區・常溫儲區", TemperatureZone.AMBIENT, 3, 10, 4, -19, 2, null),
+                new ZoneRequest("C", "C 區・冷藏儲區", TemperatureZone.CHILLED, 2, 8, 3, -2, -12, null),
+                new ZoneRequest("D", "D 區・冷凍儲區", TemperatureZone.FROZEN, 2, 8, 3, -2, -3, null),
                 // E 區是出貨暫存，貨物直接堆地面等裝車，所以只有 1 層
-                new ZoneRequest("E", "E 區・出貨暫存", TemperatureZone.AMBIENT, 2, 12, 1, -2, 7));
+                new ZoneRequest("E", "E 區・出貨暫存", TemperatureZone.AMBIENT, 2, 12, 1, -2, 7, null));
         zones.forEach(zoneService::create);
     }
 

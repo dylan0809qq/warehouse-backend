@@ -48,9 +48,35 @@ public class ProductService {
         if (productRepository.existsBySku(sku)) {
             throw new IllegalArgumentException("品號已存在：" + sku);
         }
-        ProductEntity product = productRepository.save(new ProductEntity(
-                sku, request.name(), request.temperature(), request.capacityPerLocation()));
-        return ProductResponse.from(product, 0, 0);
+        ProductEntity product = new ProductEntity(
+                sku, request.name(), request.temperature(), request.capacityPerLocation());
+        product.setPhoto(request.photo());
+        return ProductResponse.from(productRepository.save(product), 0, 0);
+    }
+
+    @Transactional
+    public ProductResponse update(Long id, ProductRequest request) {
+        ProductEntity product = productRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("查無貨品 id=" + id));
+        String sku = request.sku().trim().toUpperCase();
+        if (!product.getSku().equals(sku) && productRepository.existsBySku(sku)) {
+            throw new IllegalArgumentException("品號已存在：" + sku);
+        }
+
+        List<LocationEntity> holdings = locationRepository.findBySkuOrderByCode(product.getSku());
+        int totalQuantity = holdings.stream().mapToInt(LocationEntity::getQuantity).sum();
+        // 溫層決定貨能放哪些庫區；還有庫存時改溫層，帳上的貨就會躺在「不合法」的庫區裡
+        if (!holdings.isEmpty() && product.getTemperature() != request.temperature()) {
+            throw new IllegalArgumentException(
+                    "貨品「%s」仍有庫存，請先全數出庫再變更溫層".formatted(product.getName()));
+        }
+
+        product.setSku(sku);
+        product.setName(request.name());
+        product.setTemperature(request.temperature());
+        product.setCapacityPerLocation(request.capacityPerLocation());
+        product.setPhoto(request.photo());
+        return ProductResponse.from(product, totalQuantity, holdings.size());
     }
 
     @Transactional

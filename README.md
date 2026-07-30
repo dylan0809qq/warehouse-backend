@@ -72,7 +72,10 @@ config/      CORS、種子資料
 | --- | --- | --- |
 | GET / POST | `/api/zones`，PUT / DELETE `/api/zones/{id}` | 庫區（建立時自動展開庫位） |
 | GET / POST | `/api/employees`，PUT / DELETE `/api/employees/{id}` | 作業人員 |
-| GET / POST | `/api/products`，DELETE `/api/products/{id}` | 貨品主檔（回應含即時庫存） |
+| GET / POST | `/api/products`，PUT / DELETE `/api/products/{id}` | 貨品主檔（回應含即時庫存；有庫存時不可改溫層/刪除） |
+
+三種主檔都支援 `photo` 欄位（Data URL）：前端縮圖後直接存 DB 的簡化做法，
+正式系統應改存物件儲存（S3/MinIO），DB 只留 URL。
 
 業務錯誤統一回 `400 {"message": "..."}`（例如「庫存不足」「庫區代碼已存在」）。
 
